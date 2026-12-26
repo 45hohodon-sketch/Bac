@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">مسار الباك</string>
+    <string name="app_tagline">رفيقك الذكي لتنظيم دراسة البكالوريا والتفوق بامتياز</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_subjects">المواد</string>
+    <string name="nav_schedule">البرنامج</string>
+    <string name="nav_focus">التركيز</string>
+
+    <!-- Auth -->
+    <string name="auth_title">مرحباً بك في مسار الباك</string>
+    <string name="auth_subtitle">نظّم موادك، تتبع تقدمك في الدروس، واضبط ساعات تركيزك بمزامنة سحابية آمنة تحفظ مجهودك طوال السنة.</string>
+    <string name="auth_google_button">المتابعة بحساب Google</string>
+    <string name="auth_feature_subjects">متابعة الدروس والمعاملات</string>
+    <string name="auth_feature_schedule">برنامج مراجعة ومهام يومية</string>
+    <string name="auth_feature_focus">مؤقت بومودورو وإحصائيات</string>
+    <string name="auth_sign_out">تسجيل الخروج</string>
+    <string name="auth_error_generic">تعذر تسجيل الدخول، يرجى المحاولة مرة أخرى.</string>
+
+    <!-- Home -->
+    <string name="home_countdown_title">العد التنازلي لامتحان البكالوريا</string>
+    <string name="home_days_left">يوماً متبقياً</string>
+    <string name="home_overall_progress">نسبة إنجاز البرنامج</string>
+    <string name="home_today_focus">تركيز اليوم</string>
+    <string name="home_today_tasks">مهام اليوم</string>
+    <string name="home_minutes_unit">دقيقة</string>
+    <string name="home_priority_tasks">الأولويات القادمة</string>
+    <string name="home_quick_focus">ابدأ جلسة تركيز الآن</string>
+    <string name="home_setup_stream_banner">اختر شعبتك لإضافة المواد والمعاملات الرسمية تلقائياً</string>
+    <string name="home_setup_stream_action">إعداد الشعبة والمواد</string>
+
+    <!-- Subjects -->
+    <string name="subjects_title">المواد والدروس</string>
+    <string name="subjects_add">إضافة مادة</string>
+    <string name="subjects_gpa_calc">حاسبة المعدل</string>
+    <string name="subjects_coeff_label">معامل %1$d</string>
+    <string name="subjects_empty_title">لا توجد مواد بعد</string>
+    <string name="subjects_empty_desc">يمكنك تحميل مواد شعبتك الرسمية بنقرة واحدة أو إضافة موادك يدوياً.</string>
+    <string name="subjects_seed_stream">تحميل مواد الشعبة</string>
+    <string name="subject_chapters_title">قائمة الدروس والوحدات</string>
+    <string name="chapter_add">إضافة درس</string>
+    <string name="chapter_status_todo">لم يبدأ</string>
+    <string name="chapter_status_review">قيد المراجعة</string>
+    <string name="chapter_status_done">متقن</string>
+
+    <!-- GPA Calculator -->
+    <string name="gpa_title">المعدل التقديري للبكالوريا</string>
+    <string name="gpa_formula_note">يُحسب المعدل بضرب العلامة المتوقعة في المعامل ثم القسمة على مجموع المعاملات.</string>
+    <string name="gpa_total_coeff">مجموع المعاملات</string>
+    <string name="gpa_expected_average">المعدل المتوقع</string>
+
+    <!-- Schedule & Tasks -->
+    <string name="schedule_title">البرنامج والمهام</string>
+    <string name="tab_tasks">المهام</string>
+    <string name="tab_timetable">الجدول الأسبوعي</string>
+    <string name="task_add">مهمة جديدة</string>
+    <string name="block_add">حصة مراجعة</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_pending">المتبقية</string>
+    <string name="filter_done">المكتملة</string>
+
+    <!-- Focus Timer -->
+    <string name="focus_title">مؤقت التركيز</string>
+    <string name="focus_start">ابدأ</string>
+    <string name="focus_pause">إيقاف مؤقت</string>
+    <string name="focus_reset">إعادة ضبط</string>
+    <string name="focus_save_session">حفظ الجلسة</string>
+    <string name="focus_weekly_stats">إحصائيات الأسبوع</string>
+    <string name="focus_recent_sessions">آخر جلسات التركيز</string>
+
+    <!-- Common -->
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+    <string name="delete">حذف</string>
+    <string name="edit">تعديل</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="settings_title">إعدادات البكالوريا والحساب</string>
+</resources>

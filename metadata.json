@@ -1,0 +1,6 @@
+{
+  "name": "مسار الباك",
+  "description": "تطبيق لتنظيم دراسة البكالوريا، تتبع المواد والدروس، جدول المراجعة الأسبوعي، مؤقت التركيز بومودورو، وحساب المعدل المتوقع.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

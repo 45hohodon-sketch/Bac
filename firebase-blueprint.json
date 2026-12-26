@@ -1,0 +1,269 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Baccalaureate student profile, stream, exam countdown target, and preferences",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "Student display name"
+        },
+        "stream": {
+          "type": "string",
+          "enum": ["SCIENCES", "MATH", "TECH_MATH", "ECONOMICS", "LITERATURE", "LANGUAGES"],
+          "description": "Baccalaureate academic branch"
+        },
+        "bacExamDate": {
+          "type": "string",
+          "description": "Target Bac exam date in YYYY-MM-DD format"
+        },
+        "dailyGoalMinutes": {
+          "type": "integer",
+          "description": "Daily focused study goal in minutes (15-720)"
+        },
+        "darkMode": {
+          "type": "boolean",
+          "description": "Whether dark mode is preferred"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["displayName", "stream", "bacExamDate", "dailyGoalMinutes", "darkMode", "createdAt", "updatedAt"]
+    },
+    "BacSubject": {
+      "title": "BacSubject",
+      "description": "Academic subject with official coefficient and expected grade",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Subject Arabic title"
+        },
+        "coefficient": {
+          "type": "integer",
+          "description": "Official exam coefficient (1-15)"
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex color accent string"
+        },
+        "targetGrade": {
+          "type": "number",
+          "description": "Student target grade out of 20"
+        },
+        "expectedGrade": {
+          "type": "number",
+          "description": "Current expected grade out of 20"
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display ordering index"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["name", "coefficient", "colorHex", "targetGrade", "expectedGrade", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "SubjectChapter": {
+      "title": "SubjectChapter",
+      "description": "Lesson or unit under a Baccalaureate subject with mastery status",
+      "type": "object",
+      "properties": {
+        "subjectId": {
+          "type": "string",
+          "description": "Parent subject document ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Lesson or unit title"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["TODO", "REVIEW", "DONE"],
+          "description": "Mastery status"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional student revision notes"
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display order within subject"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["subjectId", "title", "status", "note", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily or upcoming study task with priority and subject link",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Task title"
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Optional linked subject document ID"
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Denormalized subject title"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH"],
+          "description": "Task priority level"
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "Due date in YYYY-MM-DD format or empty string"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Task completion flag"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["title", "subjectId", "subjectName", "priority", "dueDate", "completed", "createdAt", "updatedAt"]
+    },
+    "ScheduleBlock": {
+      "title": "ScheduleBlock",
+      "description": "Weekly study timetable slot",
+      "type": "object",
+      "properties": {
+        "dayOfWeek": {
+          "type": "integer",
+          "description": "1 (Saturday) through 7 (Friday)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "24-hour HH:mm start time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "24-hour HH:mm end time"
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Optional linked subject document ID"
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Subject title displayed in block"
+        },
+        "sessionType": {
+          "type": "string",
+          "enum": ["MEMORIZE", "EXERCISES", "EXAMS", "REVIEW"],
+          "description": "Type of study session"
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Accent color hex"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["dayOfWeek", "startTime", "endTime", "subjectId", "subjectName", "sessionType", "colorHex", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed Pomodoro or deep focus study session log",
+      "type": "object",
+      "properties": {
+        "subjectId": {
+          "type": "string",
+          "description": "Optional linked subject document ID"
+        },
+        "subjectName": {
+          "type": "string",
+          "description": "Subject name or general focus label"
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Duration in minutes (1-240)"
+        },
+        "sessionDate": {
+          "type": "string",
+          "description": "Date in YYYY-MM-DD format"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["subjectId", "subjectName", "durationMinutes", "sessionDate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and Bac preferences"
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/BacSubject" },
+      "description": "Student Baccalaureate subjects"
+    },
+    "/users/{userId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/SubjectChapter" },
+      "description": "Chapters/lessons linked by subjectId"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Student study tasks"
+    },
+    "/users/{userId}/timetable/{blockId}": {
+      "schema": { "$ref": "#/entities/ScheduleBlock" },
+      "description": "Student weekly revision timetable"
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Student completed focus sessions"
+    }
+  }
+}
